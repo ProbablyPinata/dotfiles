@@ -6,8 +6,9 @@ local wo = vim.wo
 
 o.winborder = 'solid'
 
--- No timeout on leader keymaps
-o.timeout = false
+-- Let leader and other key sequences time out
+o.timeout = true
+o.timeoutlen = 300
 o.list = true
 
 -- Line numbering
@@ -38,7 +39,9 @@ o.swapfile = false
 o.backup   = false
 -- enable undos to persist across sessions
 o.undofile = true
-o.undodir  = os.getenv("HOME") .. "/.nvim/undo"
+local undo_dir = vim.fn.stdpath("state") .. "/undo"
+o.undodir = undo_dir
+vim.fn.mkdir(undo_dir, "p")
 o.undolevels = 10000
 
 -- search
@@ -53,7 +56,7 @@ o.termguicolors = true
 --o.background = "dark"
 
 -- keep space below/above cursor
-o.scrolloff = 0 -- disable
+o.scrolloff = 10
 o.sidescrolloff = 10
 
 -- share OS clipboard

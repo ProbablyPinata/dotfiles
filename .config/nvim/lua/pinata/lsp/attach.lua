@@ -10,11 +10,12 @@ function M.setup()
             end
 
             local opts = { buffer = args.buf }
-            vim.keymap.set("n", "K", vim.lsp.buf.hover, vim.tbl_extend("force", opts, { desc = "LSP: Hover" }))
-            vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "LSP: Definition" }))
-            vim.keymap.set("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { desc = "LSP: References" }))
-            vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, vim.tbl_extend("force", opts, { desc = "LSP: Code action" }))
-            vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, vim.tbl_extend("force", opts, { desc = "LSP: Rename" }))
+            vim.keymap.set("n", "gd", vim.lsp.buf.definition,
+                vim.tbl_extend("force", opts, { desc = "LSP: Definition" }))
+            vim.keymap.set("n", "gD", vim.lsp.buf.declaration,
+                vim.tbl_extend("force", opts, { desc = "LSP: Declaration" }))
+            vim.keymap.set("n", "<leader>ws", vim.lsp.buf.workspace_symbol,
+                vim.tbl_extend("force", opts, { desc = "LSP: Workspace symbols" }))
         end,
     })
 end

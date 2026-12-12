@@ -1,34 +1,15 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    notifier = {
+      enabled = true,
+    },
     indent = {
       enabled = true,
       scope = {
         enabled = true,
       },
     },
-    picker = {
-      sources = {
-        explorer = {
-          layout = { layout = { position = "right" } }
-        }
-      },
-      -- layout = {
-      --   box = "horizontal",
-      --   width = 0.8,
-      --   min_width = 120,
-      --   height = 0.8,
-      --   {
-      --     box = "vertical",
-      --     border = "rounded",
-      --     title = "{title} {live} {flags}",
-      --     { win = "input", height = 1, border = "bottom" },
-      --     { win = "list", border = "none" },
-      --   },
-      --   { win = "preview", title = "{preview}", border = "rounded", width = 0.5 },
-      -- },
-    },
-    explorer = {},
   },
   keys = {
     -- Top Pickers & Explorer
@@ -37,7 +18,7 @@ return {
     { "<leader>fs", function() Snacks.picker.grep() end, desc = "Grep" },
     { "<leader>f:", function() Snacks.picker.command_history() end, desc = "Command History" },
     { "<leader>fn", function() Snacks.picker.notifications() end, desc = "Notification History" },
-    { "<leader>fe", function() Snacks.explorer() end, desc = "File Explorer" },
+    { "<leader><leader>u", function() Snacks.picker.undo() end, desc = "Undo History" },
     -- find
     { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
     { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find Config File" },

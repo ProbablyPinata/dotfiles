@@ -8,7 +8,7 @@ return {
     keys = function()
         return  {
             {
-                "<leader>ha",
+                "<leader>fa",
                 function()
                     require("harpoon"):list():add()
                 end,
@@ -16,7 +16,7 @@ return {
                 mode = "n",
             },
             {
-                "<leader>hh",
+                "<leader>fh",
                 function()
                     local harpoon = require("harpoon")
                     harpoon.ui:toggle_quick_menu(harpoon:list())

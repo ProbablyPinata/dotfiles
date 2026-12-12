@@ -2,7 +2,7 @@ return {
     'stevearc/oil.nvim',
     config = true,
     keys = {
-        { "<leader><leader>e", "<cmd>Oil<cr>", mode = { "n", "v"} }
+        { "<leader>fo", "<cmd>Oil<cr>", mode = { "n", "v"} }
     },
     opts = {
         watch_for_changes = true,

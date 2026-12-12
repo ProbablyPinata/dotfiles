@@ -13,10 +13,6 @@ local disabled_built_ins = {
     "rrhelper",
     "spellfile_plugin",
     "matchit",
-    "netrw",
-    "netrwPlugin",
-    "netrwSettings",
-    "netrwFileHandlers"
 }
 
 for _, plugin in ipairs(disabled_built_ins) do

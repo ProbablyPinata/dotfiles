@@ -25,7 +25,9 @@ return {
                 install_dir = vim.fn.stdpath("data") .. "/site",
             })
 
-            treesitter.install(parsers)
+            vim.api.nvim_create_user_command("TSInstallConfiguredParsers", function()
+                treesitter.install(parsers)
+            end, { desc = "Install configured Tree-sitter parsers" })
 
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("user-treesitter", { clear = true }),
