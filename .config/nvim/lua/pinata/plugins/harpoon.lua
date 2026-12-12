@@ -1,9 +1,5 @@
 return {
     "ThePrimeagen/harpoon",
-    branch = "harpoon2",
-    dependencies = {
-      "tpope/vim-fugitive", -- Toggle git blame when switching buffers with harpoon
-    },
     opts = {
         settings = {
             save_on_toggle = true,

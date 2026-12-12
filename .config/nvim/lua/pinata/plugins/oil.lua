@@ -1,8 +1,5 @@
 return {
     'stevearc/oil.nvim',
-    dependencies = {
-        "nvim-tree/nvim-web-devicons",
-    },
     config = true,
     keys = {
         { "<leader><leader>e", "<cmd>Oil<cr>", mode = { "n", "v"} }

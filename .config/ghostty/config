@@ -3,10 +3,12 @@ auto-update-channel = stable
 
 
 font-family = "CommitMono Nerd Font"
-# font-family = "FiraMono Nerd Font"
-# font-family = "FiraCode Nerd Font"
-# font-family = "BitstromWera Nerd Font Mono"
-# font-family = "GeistMono NFM"
+adjust-cell-height = 10%
+
+# font-family = "IoskeleyMonoTerm Nerd Font Mono"
+# font-feature = -liga
+# font-feature = -dlig
+# font-feature = -calt
 
 
 font-size = 14
@@ -25,7 +27,7 @@ window-decoration = false
 window-padding-x = 0
 window-padding-y = 0
 
-theme = dark:carbonfox_custom.ghostty,light:dayfox
+theme = dark:carbonfox_custom.ghostty,light:light_carbon.ghostty
 
 # Overwrite some colors.
 # Make sure to delete these assignments from the theme file, 

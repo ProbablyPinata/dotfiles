@@ -1,16 +1,17 @@
 return {
     "EdenEast/nightfox.nvim",
-    lazy = false,
-    priority = 1000,
 
     config = function()
         local palettes = {
             carbonfox = {
                 bg1 = "#000000", -- Pure background
-            }
+            },
+            dawnfox = require("pinata.palettes.dawnfox"),
         }
         require('nightfox').setup({
             options = {
+                module_defaults = true,
+
                 styles = {               -- Style to be applied to different syntax groups
                     comments = "italic",     -- Value is any valid attr-list value `:help attr-list`
                     conditionals = "NONE",
@@ -37,7 +38,11 @@ return {
             }
         })
 
-        vim.cmd("colorscheme carbonfox")
+        local style = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null")
+
+        vim.cmd.colorscheme(vim.trim(style) == "Dark" and "carbonfox" or "dawnfox")
+
+        -- vim.cmd("colorscheme dawnfox")
         vim.opt.cursorline = true
         vim.opt.cursorlineopt = "number"
         vim.opt.colorcolumn = "80"

@@ -1,9 +1,5 @@
 return {
     'nvim-lualine/lualine.nvim',
-    dependencies = {
-      'EdenEast/nightfox.nvim'
-    },
-    event = "BufEnter",
     config = function()
       -- Eviline config for lualine
       -- Author: shadmansaleh

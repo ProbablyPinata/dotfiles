@@ -1,31 +1,58 @@
 return {
     {
         "nvim-treesitter/nvim-treesitter",
-        build = ":TSUpdate",
-        event = "BufEnter",
+        config = function()
+            local treesitter = require("nvim-treesitter")
+            local parsers = {
+                "c",
+                "lua",
+                "vim",
+                "vimdoc",
+                "query",
+                "html",
+                "haskell",
+                "bash",
+                "kotlin",
+                "cpp",
+                "toml",
+                "markdown",
+                "markdown_inline",
+                "scala",
+                "python",
+            }
 
-        config = function ()
-            local configs = require("nvim-treesitter.configs")
+            treesitter.setup({
+                install_dir = vim.fn.stdpath("data") .. "/site",
+            })
 
-            configs.setup({
-                ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "html", "haskell", "bash", "kotlin", "cpp", "toml", "markdown", "markdown_inline", "scala", "java", "python"},
-                ignore_install= { },
-                auto_install = false,
-                sync_install = false,
-                highlight = { enable = true },
-                indent = { enable = false }, -- buggy, and seems to conflic with nvim-autopairs
-                additional_vim_regex_highlighting = false,
+            treesitter.install(parsers)
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("user-treesitter", { clear = true }),
+                pattern = {
+                    "c",
+                    "lua",
+                    "vim",
+                    "vimdoc",
+                    "query",
+                    "html",
+                    "haskell",
+                    "sh",
+                    "kotlin",
+                    "cpp",
+                    "toml",
+                    "markdown",
+                    "scala",
+                    "python",
+                },
+                callback = function()
+                    vim.treesitter.start()
+                end,
             })
         end
     },
     {
         "nvim-treesitter/nvim-treesitter-context",
-        lazy = true,
-        event = "BufEnter",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-        },
-
         config = function()
             require('treesitter-context').setup{
                 enable = true, -- Enable this plugin (Can be enabled/disabled later via commands)

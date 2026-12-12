@@ -1,1 +1,2 @@
-require("after.ftplugin.tex")
+vim.opt.wrap = true
+vim.opt.linebreak = true

@@ -5,7 +5,6 @@ return {
         { "<leader>jj", "<cmd>TSJJoin<cr>", mode = { "n" }},
         { "<leader>js", "<cmd>TSJSplit<cr>", mode = { "n" }}
     },
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
     config = function()
         local tsj = require('treesj')
 
@@ -37,5 +36,4 @@ return {
         })
     end,
 }
-
 

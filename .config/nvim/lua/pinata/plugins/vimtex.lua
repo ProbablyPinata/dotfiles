@@ -1,7 +1,5 @@
 return {
     "lervag/vimtex",
-    lazy = false, -- don't lazy-load, will break VimtexInverseSearch
-    ft = { "tex", "ltx", "aux", "log", "out", "toc", },
 
     init = function()
         vim.g.vimtex_view_method = "sioyek"

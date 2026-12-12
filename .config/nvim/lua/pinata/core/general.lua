@@ -1,7 +1,9 @@
 local o = vim.opt
+local g = vim.g
 local wo = vim.wo
 
-o.termguicolors = true
+g.loaded_python3_provider = 0
+
 o.winborder = 'solid'
 
 -- No timeout on leader keymaps
@@ -38,10 +40,6 @@ o.backup   = false
 o.undofile = true
 o.undodir  = os.getenv("HOME") .. "/.nvim/undo"
 o.undolevels = 10000
-
--- enable filetype specific
--- options
-o.filetype = "on"
 
 -- search
 o.hlsearch   = true

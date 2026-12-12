@@ -74,7 +74,7 @@ km.set("v", "<leader>v", '"+p')
 -- <leader><leader>
 -- a 
 -- b
--- c colorizer
+-- c color highlighting
 -- d 
 -- e
 -- f 

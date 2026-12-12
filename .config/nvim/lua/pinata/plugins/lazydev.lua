@@ -1,10 +1,6 @@
 return {
     {
         "folke/lazydev.nvim",
-        dependencies = {
-            "saghen/blink.cmp",
-        },
-        ft = "lua", -- only load on lua files
         opts = {
             library = {
                 -- See the configuration section for more details
