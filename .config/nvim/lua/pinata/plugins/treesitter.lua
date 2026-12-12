@@ -69,6 +69,50 @@ return {
                 on_attach = nil, -- (fun(buf: integer): boolean) return false to disable attaching
             }
         end
-    }
-    -- TODO: treesitter-textobjects
+    },
+    {
+        "nvim-treesitter/nvim-treesitter-textobjects",
+        config = function()
+            require("nvim-treesitter-textobjects").setup({
+                select = {
+                    lookahead = true,
+                    include_surrounding_whitespace = false,
+                },
+                move = { set_jumps = true },
+            })
+
+            local move = require("nvim-treesitter-textobjects.move")
+
+            vim.keymap.set({ "n", "x", "o" }, "]f", function()
+                move.goto_next_start("@function.outer", "textobjects")
+            end, { desc = "Next function" })
+            vim.keymap.set({ "n", "x", "o" }, "[f", function()
+                move.goto_previous_start("@function.outer", "textobjects")
+            end, { desc = "Previous function" })
+            vim.keymap.set({ "n", "x", "o" }, "]c", function()
+                move.goto_next_start("@class.outer", "textobjects")
+            end, { desc = "Next class" })
+            vim.keymap.set({ "n", "x", "o" }, "[c", function()
+                move.goto_previous_start("@class.outer", "textobjects")
+            end, { desc = "Previous class" })
+            vim.keymap.set({ "n", "x", "o" }, "]a", function()
+                move.goto_next_start("@parameter.inner", "textobjects")
+            end, { desc = "Next parameter" })
+            vim.keymap.set({ "n", "x", "o" }, "[a", function()
+                move.goto_previous_start("@parameter.inner", "textobjects")
+            end, { desc = "Previous parameter" })
+            vim.keymap.set({ "n", "x", "o" }, "]l", function()
+                move.goto_next_start("@loop.outer", "textobjects")
+            end, { desc = "Next loop" })
+            vim.keymap.set({ "n", "x", "o" }, "[l", function()
+                move.goto_previous_start("@loop.outer", "textobjects")
+            end, { desc = "Previous loop" })
+            vim.keymap.set({ "n", "x", "o" }, "]m", function()
+                move.goto_next_start("@call.outer", "textobjects")
+            end, { desc = "Next call" })
+            vim.keymap.set({ "n", "x", "o" }, "[m", function()
+                move.goto_previous_start("@call.outer", "textobjects")
+            end, { desc = "Previous call" })
+        end,
+    },
 }

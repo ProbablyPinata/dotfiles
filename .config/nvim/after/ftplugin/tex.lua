@@ -1,3 +1,2 @@
-vim.opt.wrap = true
-vim.opt.linebreak = true -- wrap on space
-
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true

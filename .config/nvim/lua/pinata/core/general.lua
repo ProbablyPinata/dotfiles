@@ -2,7 +2,7 @@ local o = vim.opt
 local g = vim.g
 local wo = vim.wo
 
-g.loaded_python3_provider = 0
+-- g.loaded_python3_provider = 0
 
 o.winborder = 'solid'
 
@@ -23,7 +23,7 @@ wo.signcolumn = "yes"
 -- Indent Choice and Newlines
 o.tabstop     = 8 -- make tabs appear 8 characters wide
 o.softtabstop = 0 -- non-zero will mix spaces and tabs
-o.shiftwidth  = 2 -- use 4-space indents (size of an "indent")
+o.shiftwidth  = 2 -- use 2-space indents (size of an "indent")
 o.expandtab   = true -- tab in insert mode inserts spaces
 o.autoindent  = true
 o.shiftround  = true -- >>/<< indents to nearest multiple of shiftwidth
@@ -55,9 +55,6 @@ o.termguicolors = true
 -- keep space below/above cursor
 o.scrolloff = 0 -- disable
 o.sidescrolloff = 10
-
--- speed up macros and regexes
-o.lazyredraw = true
 
 -- share OS clipboard
 -- unnamedplus to use Linux selection clipboard

@@ -17,6 +17,12 @@ km.set("n", "<C-i>", "<C-i>zvzz")
 
 km.set("n", "<C-j>", "<cmd>cnext<cr>")
 km.set("n", "<C-k>", "<cmd>cprev<cr>")
+km.set("n", "]d", function()
+    vim.diagnostic.jump({ count = 1 })
+end, { desc = "Next diagnostic" })
+km.set("n", "[d", function()
+    vim.diagnostic.jump({ count = -1 })
+end, { desc = "Previous diagnostic" })
 
 -- Move visual region up/down
 -- km.set("v", "<C-J>", ":move '>+1<CR>gv=gv")
