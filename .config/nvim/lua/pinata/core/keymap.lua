@@ -95,7 +95,7 @@ km.set("v", "<leader>v", '"+p')
 -- d Obsi[D]ian
 -- e oil (explore)
 -- f snacks.picker (find...)
--- g git (fugitive/neogit), lsp goto (definition, references)
+-- g git (gitsigns/diffview), lsp goto (definition, references)
 -- h harpoon
 -- i img-clip
 -- j treesj

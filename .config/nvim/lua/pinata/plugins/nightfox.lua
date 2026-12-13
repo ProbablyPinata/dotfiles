@@ -34,6 +34,10 @@ return {
                     PmenuThumb = { bg = "#f2f4f8", fg = "#f2f4f8" },
                     CursorLineNr = { fg = "#fc5507" },
                     WinSeparator = { fg = "#282828" },
+                    FloatBorder = { fg = "#525252" },
+                },
+                dawnfox = {
+                    FloatBorder = { fg = "#8a8f99" },
                 },
             }
         })

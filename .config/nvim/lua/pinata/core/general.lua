@@ -4,7 +4,7 @@ local wo = vim.wo
 
 -- g.loaded_python3_provider = 0
 
-o.winborder = 'solid'
+o.winborder = 'single'
 
 -- Let leader and other key sequences time out
 o.timeout = true
