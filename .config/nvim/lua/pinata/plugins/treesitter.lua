@@ -17,6 +17,7 @@ return {
                 "toml",
                 "markdown",
                 "markdown_inline",
+                "latex",
                 "scala",
                 "python",
             }
@@ -44,6 +45,7 @@ return {
                     "cpp",
                     "toml",
                     "markdown",
+                    "tex",
                     "scala",
                     "python",
                 },

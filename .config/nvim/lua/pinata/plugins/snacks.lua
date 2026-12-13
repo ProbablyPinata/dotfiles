@@ -1,6 +1,19 @@
 return {
   "folke/snacks.nvim",
   opts = {
+    image = {
+      enabled = true,
+      doc = {
+        enabled = true,
+        inline = true,
+        conceal = function(_, type)
+          return type == "math"
+        end,
+      },
+      math = {
+        enabled = true,
+      },
+    },
     picker = {
       enabled = true,
     },

@@ -6,19 +6,9 @@ g.mapleader = ' '
 g.maplocalleader = '\\'
 
 -- NORMAL/VISUAL
--- centre when cycling
--- zz centres the cursor
--- zv opens folds
-local function search_and_center(key)
-    return function()
-        local count = vim.v.count
-        local prefix = count > 0 and tostring(count) or ""
-        vim.cmd.normal({ args = { prefix .. key .. "zvzz" }, bang = true })
-    end
-end
-
-km.set("n", "n", search_and_center("n"))
-km.set("n", "N", search_and_center("N"))
+-- centre when cycling; zv opens folds, zz centres the cursor
+km.set("n", "n", "nzzzv")
+km.set("n", "N", "Nzzzv")
 km.set("n", "<C-o>", "<C-o>zvzz")
 km.set("n", "<C-i>", "<C-i>zvzz")
 
