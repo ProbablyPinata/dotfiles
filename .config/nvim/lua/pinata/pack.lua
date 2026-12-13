@@ -37,7 +37,6 @@ local plugins = {
     github("folke/todo-comments.nvim", "main"),
     github("nvim-treesitter/nvim-treesitter-context", "master"),
     github("nvim-treesitter/nvim-treesitter-textobjects", "main"),
-    github("Wansmer/treesj", "main"),
     github("folke/trouble.nvim", "main"),
     github("tpope/vim-sleuth", "master"),
     github("lervag/vimtex", "master"),

@@ -162,11 +162,6 @@
       "src": "https://github.com/folke/todo-comments.nvim",
       "version": "'main'"
     },
-    "treesj": {
-      "rev": "9f349ba62c524f065d6f43254d731ddf8319b9bf",
-      "src": "https://github.com/Wansmer/treesj",
-      "version": "'main'"
-    },
     "trouble.nvim": {
       "rev": "2013559c707ee997a205b29fb21cdde058bb9ad7",
       "src": "https://github.com/folke/trouble.nvim",

@@ -44,6 +44,7 @@ return {
         })
         require("mini.pairs").setup()
         require("mini.surround").setup()
+        require("mini.splitjoin").setup()
 
         local hipatterns
         vim.keymap.set("n", "<leader><leader>c", function()

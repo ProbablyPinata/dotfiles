@@ -98,7 +98,7 @@ km.set("v", "<leader>v", '"+p')
 -- g git (gitsigns/diffview), lsp goto (definition, references)
 -- h harpoon
 -- i img-clip
--- j treesj
+-- j mini.splitjoin
 -- k
 -- l
 -- m
