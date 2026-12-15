@@ -1,10 +1,45 @@
-local c = {
-  bg = '#000000', fg = '#f2f4f8', grey = '#dfdfe0', surface = '#282828',
-  yellow = '#08bdba', cyan = '#3ddbd9', purple = '#be95ff',
-  blue = '#78a9ff', red = '#ee5396',
-}
+-- Native statusline replacing lualine. Load with: require('statusline') (or paste into init.lua)
+-- Colours from nightfox's carbonfox palette (Color objects expose .base/.bright/.dim)
+local function hex(x) return type(x) == 'table' and x.base or x end
+
+-- fallback: derive colours from the active colourscheme's highlight groups
+local function hl_color(name, attr, default)
+  local h = vim.api.nvim_get_hl(0, { name = name, link = false })
+  return h[attr] and string.format('#%06x', h[attr]) or default
+end
+
+local function from_highlights()
+  return {
+    bg = hl_color('Normal', 'bg', '#000000'),
+    fg = hl_color('Normal', 'fg', '#ffffff'),
+    grey = hl_color('Comment', 'fg', '#999999'),
+    surface = hl_color('CursorLine', 'bg', '#282828'),
+    yellow = hl_color('DiagnosticHint', 'fg', '#08bdba'),
+    cyan = hl_color('Special', 'fg', '#3ddbd9'),
+    purple = hl_color('Keyword', 'fg', '#be95ff'),
+    blue = hl_color('DiagnosticInfo', 'fg', '#78a9ff'),
+    red = hl_color('DiagnosticError', 'fg', '#ee5396'),
+  }
+end
+
+local function get_colors()
+  local ok, p = pcall(function() return require('nightfox.palette').load('carbonfox') end)
+  if not ok or type(p) ~= 'table' or not p.cyan then return from_highlights() end
+  return {
+    bg = '#000000',
+    fg = hex(p.fg1),
+    grey = hex(p.fg2),
+    surface = hex(p.bg2),
+    yellow = p.cyan.base,   -- your "yellow" was #08bdba = carbonfox cyan base
+    cyan = p.cyan.bright,   -- #3ddbd9
+    purple = p.magenta.base,
+    blue = p.blue.base,
+    red = p.red.base,
+  }
+end
 
 local function set_hl()
+  local c = get_colors()
   local hl = vim.api.nvim_set_hl
   hl(0, 'StatusLine',   { fg = c.fg, bg = c.surface })
   hl(0, 'StatusLineNC', { fg = c.fg, bg = c.surface })
@@ -16,8 +51,10 @@ local function set_hl()
   hl(0, 'StlWarn',   { fg = c.bg,   bg = c.purple })
   hl(0, 'StlInfo',   { fg = c.blue, bg = c.surface })
 end
-set_hl()
-vim.api.nvim_create_autocmd('ColorScheme', { callback = set_hl })
+-- core loads before plugins, so the colourscheme isn't available yet:
+-- build highlights after startup (VimEnter) and whenever a colourscheme is applied
+vim.api.nvim_create_autocmd({ 'VimEnter', 'ColorScheme' }, { callback = set_hl })
+if vim.v.vim_did_enter == 1 then set_hl() end
 
 -- async git branch, cached per buffer
 local function update_branch(buf)
