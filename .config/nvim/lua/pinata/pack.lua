@@ -18,7 +18,6 @@ local plugins = {
     github("MagicDuck/grug-far.nvim", "main"),
     github("ThePrimeagen/harpoon", "harpoon2"),
     github("EdenEast/nightfox.nvim", "main"),
-    github("nvim-lualine/lualine.nvim", "master"),
     github("mason-org/mason.nvim", "main"),
     github("mason-org/mason-lspconfig.nvim", "main"),
     github("neovim/nvim-lspconfig", "master"),
