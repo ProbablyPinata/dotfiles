@@ -75,14 +75,20 @@ return {
             -- elsewhere in your config, without redefining it, due to `opts_extend`
             sources = {
                 providers = {
-                    lazydev = {
-                        name = "LazyDev",
-                        module = "lazydev.integrations.blink",
-                        -- make lazydev completions top priority (see `:h blink.cmp`)
-                        score_offset = 100,
+                    ripgrep = {
+                        module = "blink-ripgrep",
+                        name = "Ripgrep",
+                        opts = {
+                            backend = {
+                                use = "gitgrep",
+                                ripgrep = {
+                                    max_filesize = "1M",
+                                },
+                            },
+                        },
                     },
                 },
-                default = { 'lsp', 'path', 'snippets', 'buffer', 'cmdline', 'lazydev' },
+                default = { 'lsp', 'path', 'snippets', 'buffer', 'cmdline', 'ripgrep' },
             },
 
             -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance

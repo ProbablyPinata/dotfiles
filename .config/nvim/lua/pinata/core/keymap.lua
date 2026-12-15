@@ -12,13 +12,22 @@ km.set("n", "N", "Nzzzv")
 km.set("n", "<C-o>", "<C-o>zvzz")
 km.set("n", "<C-i>", "<C-i>zvzz")
 
+km.set("n", "<M-h>", "<C-w>10<")
+km.set("n", "<M-l>", "<C-w>10>")
+km.set("n", "<M-k>", "<C-w>10-")
+km.set("n", "<M-j>", "<C-w>10+")
+
 km.set("n", "gx", function()
     local line = vim.api.nvim_get_current_line()
     local cursor = vim.fn.col(".")
     local from = 1
 
     while true do
-        local start_pos, end_pos = line:find("https?://[^%s<>\"']+", from)
+        local start_pos, end_pos = line:find("[%a][%w+.-]*://[^%s<>\"']+", from)
+        local www_start, www_end = line:find("www%.[^%s<>\"']+", from)
+        if www_start and (not start_pos or www_start < start_pos) then
+            start_pos, end_pos = www_start, www_end
+        end
         if not start_pos then
             break
         end
@@ -36,6 +45,9 @@ km.set("n", "gx", function()
                 end
             end
 
+            if url:match("^www%.") then
+                url = "https://" .. url
+            end
             vim.ui.open(url)
             return
         end
@@ -53,6 +65,8 @@ km.set("n", "<leader>wh", "<C-w>h", { desc = "Focus left window" })
 km.set("n", "<leader>wj", "<C-w>j", { desc = "Focus window below" })
 km.set("n", "<leader>wk", "<C-w>k", { desc = "Focus window above" })
 km.set("n", "<leader>wl", "<C-w>l", { desc = "Focus right window" })
+km.set("n", "<leader>wo", "<C-w>o", { desc = "Focus current window" })
+
 km.set("n", "]d", function()
     vim.diagnostic.jump({ count = 1 })
 end, { desc = "Next diagnostic" })
@@ -98,10 +112,10 @@ km.set("v", "<leader>v", '"+p')
 -- q
 -- r
 -- s
--- t trouble
+-- t
 -- u Snacks undo history
 -- v OS paste
--- w
+-- w window navigation (h/j/k/l)
 -- x 
 -- y
 -- z

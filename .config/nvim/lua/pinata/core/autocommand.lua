@@ -5,12 +5,6 @@ vim.filetype.add({
     },
 })
 
-vim.api.nvim_create_autocmd("VimLeavePre", {
-    callback = function()
-        vim.cmd("mksession! Session.vim")
-    end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "*",
     callback = function()

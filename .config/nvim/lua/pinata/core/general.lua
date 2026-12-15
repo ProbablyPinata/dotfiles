@@ -4,11 +4,11 @@ local wo = vim.wo
 
 -- g.loaded_python3_provider = 0
 
-o.winborder = 'single'
+o.winborder = 'none'
 
 -- Let leader and other key sequences time out
 o.timeout = true
-o.timeoutlen = 300
+o.timeoutlen = 1000
 o.list = true
 
 -- Line numbering

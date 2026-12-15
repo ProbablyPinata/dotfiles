@@ -1,6 +1,44 @@
 return {
     "echasnovski/mini.nvim",
     config = function()
+        local indentscope = require("mini.indentscope")
+        indentscope.setup({
+            draw = {
+                delay = 0,
+                animation = indentscope.gen_animation.cubic({ easing = "in-out", duration = 10, unit = "step" }),
+            },
+            symbol = "│",
+        })
+        local function set_indentscope_highlight()
+            vim.api.nvim_set_hl(0, "MiniIndentscopeSymbol", { link = "Special" })
+        end
+        set_indentscope_highlight()
+        vim.api.nvim_create_autocmd("ColorScheme", { callback = set_indentscope_highlight })
+
+        local notify = require("mini.notify")
+        notify.setup({
+            content = {
+                format = function(notification)
+                    return notification.msg
+                end,
+            },
+            window = {
+                max_width_share = 0.4,
+                winblend = 0,
+                config = { border = "single" },
+            },
+        })
+        vim.notify = notify.make_notify({
+            ERROR = { duration = 3000 },
+            WARN = { duration = 3000 },
+            INFO = { duration = 3000 },
+            DEBUG = { duration = 3000 },
+            TRACE = { duration = 3000 },
+        })
+        vim.keymap.set("n", "<leader>nh", function()
+            notify.show_history()
+        end, { desc = "Notification History" })
+
         local ai = require("mini.ai")
         ai.setup({
             custom_textobjects = {
@@ -30,34 +68,27 @@ return {
                 start_with_preview = "gA",
             },
         })
-        require("mini.move").setup({
-            mappings = {
-                left = "<M-h>",
-                right = "<M-l>",
-                down = "<M-j>",
-                up = "<M-k>",
-                line_left = "<M-h>",
-                line_right = "<M-l>",
-                line_down = "<M-j>",
-                line_up = "<M-k>",
-            },
-        })
         require("mini.pairs").setup()
         require("mini.surround").setup()
         require("mini.splitjoin").setup()
 
-        local hipatterns
+        local hipatterns = require("mini.hipatterns")
+        hipatterns.setup({
+            highlighters = {
+                hex_color = hipatterns.gen_highlighter.hex_color(),
+                fix = { pattern = "%f[%w]()FIX()%f[%W]", group = "DiagnosticError" },
+                fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "DiagnosticError" },
+                hack = { pattern = "%f[%w]()HACK()%f[%W]", group = "DiagnosticWarn" },
+                todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "Todo" },
+                warn = { pattern = "%f[%w]()WARN()%f[%W]", group = "DiagnosticWarn" },
+                perf = { pattern = "%f[%w]()PERF()%f[%W]", group = "DiagnosticHint" },
+                note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "DiagnosticInfo" },
+                test = { pattern = "%f[%w]()TEST()%f[%W]", group = "DiagnosticInfo" },
+            },
+        })
+
         vim.keymap.set("n", "<leader><leader>c", function()
-            if not hipatterns then
-                hipatterns = require("mini.hipatterns")
-                hipatterns.setup({
-                    highlighters = {
-                        hex_color = hipatterns.gen_highlighter.hex_color(),
-                    },
-                })
-                return
-            end
             hipatterns.toggle(0)
-        end, { desc = "Toggle color highlighting" })
+        end, { desc = "Toggle pattern highlighting" })
     end
 }

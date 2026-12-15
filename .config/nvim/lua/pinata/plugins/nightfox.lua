@@ -2,9 +2,18 @@ return {
     "EdenEast/nightfox.nvim",
 
     config = function()
+        local bg0 = "#040404"
+        local orange = "#fc5507"
+
         local palettes = {
             carbonfox = {
+                bg0 = bg0,
                 bg1 = "#000000", -- Pure background
+                bg2 = bg0,
+                bg3 = bg0,
+                -- bg4 = bg0,
+                sel0 = bg0,
+                sel1 = bg0,
             },
             dawnfox = require("pinata.palettes.dawnfox"),
         }
@@ -29,15 +38,22 @@ return {
             palettes = palettes,
             groups = {
                 carbonfox = {
-                    Pmenu = { bg = "#000000", fg = "#fc5507" }, -- match background
-                    PmenuSel = { bg = "#fc5507", fg = "#f2f4f8" },
-                    PmenuThumb = { bg = "#f2f4f8", fg = "#f2f4f8" },
-                    CursorLineNr = { fg = "#fc5507" },
-                    WinSeparator = { fg = "#282828" },
-                    FloatBorder = { fg = "#525252" },
+                    Pmenu = { bg = bg0, fg = "#f2f4f8" },
+                    PmenuSel = { bg = bg0 },
+                    FzfLuaNormal = { bg = bg0 },
+                    PmenuThumb = { bg = orange, fg = orange },
+                    BlinkCmpMenuSelection = { bg = bg0, fg = orange, style = "bold" },
+                    PmenuKind = { fg = "#f2f4f8" },
+                    PmenuExtra = { fg = "#dfdfe0" },
+                    SnacksPickerListCursorLine = { bg = bg0, fg = orange, style = "bold" },
+                    SnacksPickerSelected = { fg = orange, style = "bold" },
+                    CursorLineNr = { fg = orange },
+                    -- WinSeparator = { fg = "#282828" },
+                    -- FloatBorder = { fg = "#525252" },
                 },
                 dawnfox = {
                     FloatBorder = { fg = "#8a8f99" },
+                    FzfLuaNormal = { bg = "#e0e0e0" },
                 },
             }
         })
