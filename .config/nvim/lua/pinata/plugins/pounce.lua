@@ -1,15 +1,15 @@
-return {
+keturn {
 "rlane/pounce.nvim",
     config = function()
         require("pounce").setup({
-            accept_keys = "arstgmneiowfpbljuyxcdvkh",
+            accept_keys = "ARSTGMNEIOWFPBLJUYXCDVKH",
             accept_best_key = "<CR>",
             multi_window = true,
         })
 
         vim.keymap.set(
             { "n", "x", "o" },
-            "<leader>s",
+            "s",
             function()
                 require("pounce").pounce({})
             end,
@@ -18,22 +18,13 @@ return {
 
         vim.keymap.set(
             "n",
-            "<leader>S",
+            "S",
             function()
                 require("pounce").pounce({
                     do_repeat = true,
                 })
             end,
             { desc = "Repeat Pounce" }
-        )
-
-        vim.keymap.set(
-            { "x", "o" },
-            "<leader>r",
-            function()
-                require("pounce").pounce({})
-            end,
-            { desc = "Pounce" }
         )
     end,
 }
