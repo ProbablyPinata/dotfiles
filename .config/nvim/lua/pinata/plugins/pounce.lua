@@ -1,4 +1,4 @@
-keturn {
+return {
 "rlane/pounce.nvim",
     config = function()
         require("pounce").setup({
