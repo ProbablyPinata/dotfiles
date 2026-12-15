@@ -2,13 +2,13 @@ auto-update = check
 auto-update-channel = stable
 
 
-font-family = "CommitMono Nerd Font"
-adjust-cell-height = 10%
+# font-family = "CommitMono Nerd Font"
+# adjust-cell-height = 10%
 
-# font-family = "IoskeleyMonoTerm Nerd Font Mono"
-# font-feature = -liga
-# font-feature = -dlig
-# font-feature = -calt
+font-family = "IoskeleyMonoTerm Nerd Font Mono"
+font-feature = -liga
+font-feature = -dlig
+font-feature = -calt
 
 
 font-size = 14
