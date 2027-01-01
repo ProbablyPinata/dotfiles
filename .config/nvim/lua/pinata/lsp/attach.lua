@@ -18,6 +18,10 @@ function M.setup()
                     buffer = args.buf,
                     desc = "Workspace Symbols",
                 })
+                vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {
+                    buffer = args.buf,
+                    desc = "Code Action",
+                })
             end
             if client and client:supports_method("textDocument/inlayHint", args.buf) then
                 vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })

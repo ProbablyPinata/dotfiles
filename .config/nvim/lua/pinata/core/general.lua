@@ -6,6 +6,18 @@ local wo = vim.wo
 
 o.winborder = 'none'
 
+o.fillchars = {
+  vert = "│",
+  horiz = "─",
+  horizup = "┴",
+  horizdown = "┬",
+  vertright = "├",
+  vertleft = "┤",
+  verthoriz = "┼",
+  diff = "░", -- alternatives = ╱ ░ ─
+  msgsep = "‾",
+}
+
 -- Let leader and other key sequences time out
 o.timeout = true
 o.timeoutlen = 1000
@@ -65,14 +77,3 @@ o.sidescrolloff = 10
 
 o.conceallevel = 0
 -- o.concealcursor = '' -- do not conceal cursorline
-
-o.fillchars = {
-    vert = "█", -- alternatives │
-    -- fold = " ",
-    -- eob = " ", -- suppress ~ at EndOfBuffer
-    diff = "░", -- alternatives = ╱ ░ ─
-    msgsep = "‾",
-    -- foldopen = "▾",
-    -- foldsep = "│",
-    -- foldclose = "▸",
-}

@@ -4,6 +4,7 @@ return {
         require("conform").setup({
             formatters_by_ft = {
                 c = { "clang_format" },
+                cpp = { "clang_format" },
                 tex = { "latexindent" },
                 typescript = { "prettier" },
                 typescriptreact = { "prettier" },
@@ -15,6 +16,7 @@ return {
                 end
                 if
                     filetype == "c"
+                    or filetype == "cpp"
                     or filetype == "typescript"
                     or filetype == "typescriptreact"
                 then

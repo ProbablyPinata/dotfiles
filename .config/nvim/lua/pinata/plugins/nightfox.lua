@@ -12,8 +12,8 @@ return {
                 bg2 = bg0,
                 bg3 = bg0,
                 -- bg4 = bg0,
-                sel0 = bg0,
-                sel1 = bg0,
+                -- sel0 = bg0,
+                -- sel1 = bg0,
             },
             dawnfox = require("pinata.palettes.dawnfox"),
         }
@@ -22,14 +22,14 @@ return {
                 module_defaults = true,
 
                 styles = {               -- Style to be applied to different syntax groups
-                    comments = "italic",     -- Value is any valid attr-list value `:help attr-list`
-                    conditionals = "NONE",
-                    constants = "bold",
+                    comments = "NONE",     -- Value is any valid attr-list value `:help attr-list`
+                    conditionals = "bold",
+                    constants = "NONE",
                     functions = "NONE",
-                    keywords = "NONE",
+                    keywords = "bold",
                     numbers = "NONE",
                     operators = "NONE",
-                    preprocs = "bold",
+                    preprocs = "NONE",
                     strings = "NONE",
                     types = "italic",
                     variables = "NONE",
@@ -60,11 +60,48 @@ return {
 
         local style = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null")
 
-        vim.cmd.colorscheme(vim.trim(style) == "Dark" and "carbonfox" or "dawnfox")
+        vim.cmd.colorscheme(vim.trim(style) == "Dark" and "carbonfox" or "default")
 
-        -- vim.cmd("colorscheme dawnfox")
-        vim.opt.cursorline = true
-        vim.opt.cursorlineopt = "number"
-        vim.opt.colorcolumn = "80"
+
+
+        local function italicize(group)
+            local hl = vim.api.nvim_get_hl(0, {
+                name = group,
+                link = false,
+            })
+
+            hl.italic = true
+            vim.api.nvim_set_hl(0, group, hl)
+        end
+
+        for _, group in ipairs({
+            -- Tree-sitter
+            "Type",
+            "@type",
+            "@type.cpp",
+            "@module",
+            "@module.cpp",
+
+            -- LSP semantic tokens
+            "@lsp.type.namespace",
+            "@lsp.type.namespace.cpp",
+            "@lsp.typemod.namespace.defaultLibrary",
+            "@lsp.typemod.namespace.defaultLibrary.cpp",
+            "@lsp.typemod.namespace.globalScope",
+            "@lsp.typemod.namespace.globalScope.cpp",
+        }) do
+        italicize(group)
     end
+
+    vim.api.nvim_set_hl(0, "WinSeparator", {
+        fg = vim.api.nvim_get_hl(0, { name = "Comment", link = false }).fg,
+        bg = "NONE",
+        bold = false,
+    })
+
+    -- vim.cmd("colorscheme dawnfox")
+    vim.opt.cursorline = true
+    vim.opt.cursorlineopt = "number"
+    vim.opt.colorcolumn = "80"
+end
 }

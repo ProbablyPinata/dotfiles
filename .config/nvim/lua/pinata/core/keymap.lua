@@ -17,6 +17,10 @@ km.set("n", "<M-l>", "<C-w>10>")
 km.set("n", "<M-k>", "<C-w>10-")
 km.set("n", "<M-j>", "<C-w>10+")
 
+-- quickfix
+km.set("n", "<leader>qn", "<cmd>cnext<CR>", { silent = true })
+km.set("n", "<leader>qp", "<cmd>cprev<CR>", { silent = true })
+
 km.set("n", "gx", function()
     local line = vim.api.nvim_get_current_line()
     local cursor = vim.fn.col(".")
@@ -87,6 +91,10 @@ km.set("n", "<leader>c", '"+y')
 km.set("n", "<leader>v", '"+p')
 km.set("v", "<leader>c", '"+y')
 km.set("v", "<leader>v", '"+p')
+
+
+-- Exit terminal mode with <Esc><Esc>, to not clash with zmx detach
+km.set("t", "<Esc><Esc>", "<C-\\><C-n>")
 
 -- INSERT
 
